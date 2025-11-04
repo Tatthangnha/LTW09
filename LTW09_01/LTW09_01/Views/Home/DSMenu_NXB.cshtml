@@ -1,0 +1,11 @@
+﻿@using LTW09_01.Models;
+@model List<NhaXuatBan>
+<h2>Nha Xuat Ban</h2>
+<ul class="nav flex-column">
+    @foreach (NhaXuatBan nxb in Model)
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="#">@nxb.TenNXB</a>
+        </li>
+    }
+</ul>

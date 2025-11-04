@@ -1,0 +1,51 @@
+﻿@using LTW09_01.Models;
+@model Sach
+@{
+    ViewBag.Title = "ChiTietSach";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+
+    List<ThamGia> lstThamGia = ViewBag.tg as List<ThamGia>;
+}
+
+
+<h2>ChiTietSach</h2>
+<div class="container">
+    <div class="row">
+        <div class="col-4">
+            
+            <img src="~/Content/HinhAnhSP/@Model.AnhBia" />
+        </div>
+        <div class=" col-12">
+            <p>
+                Ten sach: @Model.TenSach
+            </p>
+            <p>
+                Mo ta: @Model.MoTa
+            
+            <p>Danh sach tac gia viet sach:</p> 
+            <ul>
+                @foreach(ThamGia tg in lstThamGia)
+                { 
+                <li>
+                    @tg.TacGia.TenTacGia; @tg.VaiTro
+                </li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="row">
+        @foreach (var sp in (List<LTW09_01.Models.Sach>)ViewBag.SachCungNXB)
+        {
+            <<div class="col-3 mt-1">
+                    <div class="card">
+                        <img class="card-img-top w-75" src="~/Content/HinhAnhSP/@sp.AnhBia" alt="Card image cap" style="height: 150px; object-fit: cover" ; />
+                        <div class="card-body">
+                            <h5 class="card-title">@sp.TenSach</h5>
+                            <p class="card-text">Gia tien: @sp.GiaBan</p>
+                            <a href="/Home/ChiTietSach/@sp.MaSach" class="btn btn-primary">Chi tiet</a>
+                        </div>
+                    </div>
+                </div>
+        }
+    </div>
+</div>

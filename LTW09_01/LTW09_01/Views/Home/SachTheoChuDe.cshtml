@@ -1,0 +1,23 @@
+﻿@model List<LTW09_01.Models.Sach>
+@{
+    ViewBag.Title = "SachTheoChuDe";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<h2>Sach thuoc chu de: @ViewBag.TenChuDe</h2>
+<hr />
+
+<div class="row">
+    @foreach (var s in Model)
+    {
+        <div class="col-md-3" style="margin-bottom:20px;">
+            <div class="card">
+                <img src="~/Content/HinhAnhSP/@s.AnhBia" class="card-img-top" style="height:150px; object-fit:cover;" />
+                <div class="card-body">
+                    <h5 class="card-title">@s.TenSach</h5>
+                    <a href="@Url.Action("ChiTietSach", "Home", new { id = s.MaSach })" class="btn btn-primary">Xem chi tiet</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

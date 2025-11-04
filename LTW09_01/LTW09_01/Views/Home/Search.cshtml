@@ -1,0 +1,24 @@
+﻿@{
+    ViewBag.Title = "Search";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<h2>Search</h2>
+
+<form action="/Home/XLSearch" method="post">
+    <p>
+        Ten san pham:
+    </p>
+    <div>
+        <input type="text" name="txtTuKhoa" />
+    </div>
+
+    <div>
+        Chu de:
+        @Html.DropDownList("MaChuDe")
+    </div>
+
+    <div>
+        <input type="submit" value="Tim" />
+    </div>
+</form>

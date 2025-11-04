@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+@using LTW09_01.Models;
+@model List<Sach>
+<h2 class="w-100">Index</h2>
+<div class=" row">
+    @foreach (Sach s in Model)
+    {
+       <div class="col-3 mt-1">
+                    <div class="card">
+                        <img class="card-img-top w-75" src="~/Content/HinhAnhSP/@s.AnhBia" alt="Card image cap" style="height:200px;" />
+                        <div class="card-body">
+                            <h5 class="card-title">@s.TenSach</h5>
+                            <p class="card-text">Gia tien: @s.GiaBan</p>
+                            <a href="/Home/ChiTietSach/@s.MaSach" class="btn btn-primary">Chi tiet</a>
+                        </div>
+                    </div>
+                </div>
+    }
+</div>
+

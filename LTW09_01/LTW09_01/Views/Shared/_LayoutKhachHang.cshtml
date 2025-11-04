@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row bg-danger">
+            <div class="col-3">
+                <img src="~/Content/HinhAnhSP/logo.jpg" />
+            </div>
+            <div class="col-5">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link " href="/Home/Index">Trang chu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/DangKy">Dang ky</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/DangNhap">Dang nhap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Search">Tim kiem san pham</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="#">Lien he</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-4">
+                <form action="#" method="post"></form>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3">
+                @Html.Action("DSMenu_ChuDe", "Home")
+                @Html.Action("DSMenu_NXB", "Home")
+            </div>
+            <div class="col-9">
+                <img src="~/Content/HinhAnhSP/000001.jpg" style="height:300px; width:1000px;" />
+                <div>
+                    @RenderBody()
+                </div>
+            </div>
+
+        </div>
+        <div class="row bg-warning text-center flex-column">
+            Lien he: Khoa cong nghe thong tin - 140 Le Trong Tan, Phuong Tay Thanh, TPHCM
+        </div>
+    </div>
+</body>
+</html>

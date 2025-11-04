@@ -1,0 +1,13 @@
+﻿@using LTW09_01.Models;
+@model List<ChuDe>
+<h2>Chu De</h2>
+<ul class="nav flex-column">
+    @foreach (ChuDe cd in Model)
+    {
+        <li class="nav-item">
+            <a href="@Url.Action("SachTheoChuDe", "Home", new { id = cd.MaChuDe })">
+                @cd.TenChuDe
+            </a>
+        </li>
+    }
+</ul>
